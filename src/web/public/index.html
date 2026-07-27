@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DevOps Console</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">◈</div>
+        <div>
+          <h1>DevOps Console</h1>
+          <p class="tagline">CI/CD · Infrastructure · Deploy · Observe · Incidents</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <span id="conn" class="badge badge-muted">connecting…</span>
+        <span id="jobBadge" class="badge badge-idle">idle</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>Actions</h2>
+          <div class="action-grid">
+            <button class="btn btn-primary" data-action="demo" title="Full lifecycle run">▶ Run</button>
+            <button class="btn" data-action="pipeline">CI/CD Pipeline</button>
+            <button class="btn" data-action="pipeline" data-opts='{"failFast":false}'>Pipeline (all stages)</button>
+            <button class="btn" data-action="deploy" data-opts='{"env":"staging"}'>Deploy Staging</button>
+            <button class="btn" data-action="deploy" data-opts='{"env":"production"}'>Deploy Production</button>
+            <button class="btn" data-action="rollback" data-opts='{"env":"production"}'>Rollback Prod</button>
+            <button class="btn" data-action="infra" data-opts='{"action":"provision"}'>Provision Infra</button>
+            <button class="btn" data-action="infra-status">Infra Status</button>
+            <button class="btn" data-action="monitor" data-opts='{"mode":"health"}'>Health Check</button>
+            <button class="btn" data-action="monitor" data-opts='{"mode":"watch","rounds":6}'>Live Metrics</button>
+            <button class="btn" data-action="monitor" data-opts='{"mode":"alerts"}'>Alerts</button>
+            <button class="btn" data-action="incident">Incident Drill</button>
+          </div>
+          <div class="action-row">
+            <button class="btn btn-ghost" id="btnClear">Clear console</button>
+            <button class="btn btn-danger" id="btnReset">Reset state</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Metrics</h2>
+          <div class="metrics" id="metrics">
+            <div class="metric"><span class="metric-val" data-k="pipelineRuns">0</span><span class="metric-label">Pipelines</span></div>
+            <div class="metric"><span class="metric-val" data-k="deploys">0</span><span class="metric-label">Deploys</span></div>
+            <div class="metric"><span class="metric-val" data-k="rollbacks">0</span><span class="metric-label">Rollbacks</span></div>
+            <div class="metric"><span class="metric-val" data-k="incidents">0</span><span class="metric-label">Incidents</span></div>
+          </div>
+        </section>
+      </aside>
+
+      <section class="center">
+        <div class="panel console-panel">
+          <div class="console-header">
+            <h2>Live console</h2>
+            <span class="console-hint">Live event stream</span>
+          </div>
+          <div id="console" class="console" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <aside class="rightbar">
+        <section class="panel">
+          <h2>Environments</h2>
+          <div id="envs" class="env-list"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Last artifact</h2>
+          <div id="artifact" class="kv muted">No artifact yet</div>
+        </section>
+
+        <section class="panel">
+          <h2>Infrastructure</h2>
+          <div id="infra" class="kv muted">No resources</div>
+        </section>
+
+        <section class="panel">
+          <h2>History</h2>
+          <div id="history" class="history"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

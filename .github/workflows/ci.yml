@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Syntax check
+        run: |
+          node --check src/index.js
+          node --check src/web/server.js
+          node --check src/modules/pipeline.js
+          node --check src/modules/deploy.js
+          node --check src/modules/infra.js
+          node --check src/modules/monitor.js
+          node --check src/modules/demo.js
+          node --check src/utils/logger.js
+          node --check src/utils/state.js
+          node --check src/utils/errors.js
+
+      - name: Pipeline smoke (fast)
+        env:
+          DEVOPS_TIME_SCALE: "0.05"
+        run: node src/index.js pipeline --force-success
+
+      - name: Status
+        env:
+          DEVOPS_TIME_SCALE: "0.05"
+        run: node src/index.js status

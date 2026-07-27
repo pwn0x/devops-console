@@ -1,0 +1,40 @@
+{
+  "name": "devops-console",
+  "version": "1.0.0",
+  "description": "DevOps console: CI/CD pipelines, deployments, infrastructure, monitoring, and incident response",
+  "main": "src/index.js",
+  "type": "module",
+  "bin": {
+    "devops": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "web": "node src/web/server.js",
+    "pipeline": "node src/index.js pipeline",
+    "deploy": "node src/index.js deploy",
+    "infra": "node src/index.js infra",
+    "monitor": "node src/index.js monitor",
+    "incident": "node src/index.js incident",
+    "demo": "node src/index.js demo",
+    "help": "node src/index.js --help"
+  },
+  "keywords": [
+    "devops",
+    "ci-cd",
+    "pipeline",
+    "deployment",
+    "monitoring",
+    "infrastructure"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "chalk": "^5.4.1",
+    "commander": "^13.1.0",
+    "express": "^5.2.1",
+    "ora": "^8.2.0"
+  }
+}
